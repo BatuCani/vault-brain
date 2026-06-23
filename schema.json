@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "version": 1,
+    "description": "Vault page-type taxonomy. Used by schema.py and doctor.py."
+  },
+  "types": {
+    "training-log": {
+      "description": "Einzelne Trainingseinheit (Run, Box, Gym, …)",
+      "path_hints": ["Training/", "training-log"],
+      "filename_patterns": ["\\d{4}-\\d{2}-\\d{2}-training"],
+      "required_fields": ["type", "date", "sport"],
+      "optional_fields": ["distance_km", "duration_min", "tags", "whoop_strain", "hr_avg", "notes"]
+    },
+    "training-plan": {
+      "description": "Langfristiger Trainingsplan (Marathon, Boxen, …)",
+      "path_hints": ["Training/", "-Plan", "plan"],
+      "filename_patterns": [".*-[Pp]lan", ".*-[Pp]rogram"],
+      "required_fields": ["type", "goal"],
+      "optional_fields": ["start_date", "end_date", "weeks", "sport", "tags"]
+    },
+    "calendar-event": {
+      "description": "Termine, Wettkämpfe, Deadlines",
+      "path_hints": ["Calendar/", "Events/", "event"],
+      "filename_patterns": ["\\d{4}-\\d{2}-\\d{2}.*event", ".*-event"],
+      "required_fields": ["type", "date", "title"],
+      "optional_fields": ["location", "time", "reminder", "tags"]
+    },
+    "uni-module": {
+      "description": "TU-Berlin-Modul oder Kurs",
+      "path_hints": ["Uni/", "uni-"],
+      "filename_patterns": [],
+      "required_fields": ["type", "module_code", "semester"],
+      "optional_fields": ["ects", "status", "pruefungsdatum", "prof", "isis_url", "tags"]
+    },
+    "project": {
+      "description": "Aktives oder archiviertes Projekt",
+      "path_hints": ["Projects/", "project-"],
+      "filename_patterns": [],
+      "required_fields": ["type", "status"],
+      "optional_fields": ["started", "goal", "tags", "repo", "deadline"]
+    },
+    "daily-note": {
+      "description": "Tagesnotiz / Journal-Eintrag",
+      "path_hints": ["Daily/", "Journal/", "daily/"],
+      "filename_patterns": ["^\\d{4}-\\d{2}-\\d{2}$"],
+      "required_fields": ["type"],
+      "optional_fields": ["mood", "energy", "tags", "date"]
+    },
+    "knowledge": {
+      "description": "Wissensbaustein / Konzeptnotiz",
+      "path_hints": ["Knowledge/", "Notes/", "Zettelkasten/"],
+      "filename_patterns": [],
+      "required_fields": ["type"],
+      "optional_fields": ["source", "tags", "related"]
+    },
+    "person": {
+      "description": "Personenprofil (Freunde, Trainer, Profs)",
+      "path_hints": ["People/", "Contacts/", "person-"],
+      "filename_patterns": [],
+      "required_fields": ["type", "name"],
+      "optional_fields": ["relation", "email", "phone", "tags", "met"]
+    },
+    "note": {
+      "description": "Allgemeine Notiz ohne spezifischen Typ",
+      "path_hints": [],
+      "filename_patterns": [],
+      "required_fields": ["type"],
+      "optional_fields": ["tags"]
+    }
+  },
+  "path_type_map": {
+    "Training/": ["training-log", "training-plan"],
+    "Uni/": ["uni-module"],
+    "Daily/": ["daily-note"],
+    "Journal/": ["daily-note"],
+    "Projects/": ["project"],
+    "People/": ["person"],
+    "Contacts/": ["person"],
+    "Knowledge/": ["knowledge"],
+    "Calendar/": ["calendar-event"],
+    "Events/": ["calendar-event"]
+  }
+}

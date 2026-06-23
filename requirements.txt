@@ -1,0 +1,4 @@
+# Kern: reines Python (stdlib) — keine Pflicht-Deps für retrieve/sweep/graph/db/dream/doctor/schema/compile/capture
+# Optional:
+fastembed   # für semantische Vektor-Suche (embed.py / hybrid.py)
+mcp         # nur für serve.py (MCP-Server)

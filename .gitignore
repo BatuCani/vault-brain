@@ -1,0 +1,9 @@
+# Abgeleitete Index-Daten — enthalten Vault-Inhalte, NIE committen
+*.pkl
+*.db
+.index_cache.json
+graph.json
+.daemon.log
+*.log
+__pycache__/
+.DS_Store
